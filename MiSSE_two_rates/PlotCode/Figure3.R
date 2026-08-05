@@ -118,7 +118,7 @@ write.csv(results_summary, file=file.name)
 ######################################################################################################################################
 
 
-pdf(paste0(out.dir, "Figure3_check.pdf"), width=12, height=12)
+pdf(paste0(out.dir, "Figure3.pdf"), width=12, height=12)
 layout(matrix(c(1:9), nrow=3, byrow=TRUE))
 
 tmp <- results[results$true.psi == 0.01 & results$misse == "full_k",]
@@ -175,8 +175,8 @@ axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.7
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
 title(ylab="Scenario 1", line=2.5, cex=2)
 #title(xlab="Parameter", line=2.5)
-legend("topleft", c("FBD", expression(FBD[strat]), expression(FBD~"50%"~of~italic(k)~fossils~used), expression(FBD~only~italic(m)~fossils~used, "FBDT")), fill=col.vec, box.col=0)
-mtext("a)",side=3, line=0, adj=0, cex=1.5)
+legend("topleft", c(expression("Full"~italic(m)+italic(k)~","~FBD), "Strati. ranges, FBDR", expression("50%"~of~italic(k)~fossils~","~FBD), expression(only~italic(m)~fossils~","~FBD), expression(only~italic(m)~fossils~","~FBDT)), fill=col.vec, box.col=0)
+mtext("A)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))
@@ -240,7 +240,7 @@ segments(18.5, results$true.eps2[1], 23.5, results$true.eps2[1], col="red", lwd=
 par(tck=.01)
 axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.75,.5,0))
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
-mtext("b)",side=3, line=0, adj=0, cex=1.5)
+mtext("B)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))
@@ -304,7 +304,7 @@ segments(18.5, results$true.eps2[1], 23.5, results$true.eps2[1], col="red", lwd=
 par(tck=.01)
 axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.75,.5,0))
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
-mtext("c)",side=3, line=0, adj=0, cex=1.5)
+mtext("C)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))
@@ -415,7 +415,7 @@ axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.7
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
 title(ylab="Scenario 2", line=2.5, cex=2)
 #title(xlab="Parameter", line=2.5)
-mtext("d)",side=3, line=0, adj=0, cex=1.5)
+mtext("D)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))
@@ -479,7 +479,7 @@ segments(18.5, results$true.eps2[1], 23.5, results$true.eps2[1], col="red", lwd=
 par(tck=.01)
 axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.75,.5,0))
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
-mtext("e)",side=3, line=0, adj=0, cex=1.5)
+mtext("E)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))
@@ -545,7 +545,7 @@ segments(18.5, results$true.eps2[1], 23.5, results$true.eps2[1], col="red", lwd=
 par(tck=.01)
 axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.75,.5,0))
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
-mtext("f)",side=3, line=0, adj=0, cex=1.5)
+mtext("F)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))
@@ -659,7 +659,7 @@ axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.7
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
 title(ylab="Scenario 3", line=2.5, cex=2)
 title(xlab="Parameter", line=2.5)
-mtext("g)",side=3, line=0, adj=0, cex=1.5)
+mtext("G)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))
@@ -724,7 +724,7 @@ par(tck=.01)
 axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.75,.5,0))
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
 title(xlab="Parameter", line=2.5)
-mtext("h)",side=3, line=0, adj=0, cex=1.5)
+mtext("H)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))
@@ -790,7 +790,7 @@ axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.7
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
 #title(ylab="Scenario 2", line=2.5, cex=2)
 title(xlab="Parameter", line=2.5)
-mtext("i)",side=3, line=0, adj=0, cex=1.5)
+mtext("I)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
 boxplot(boxplot.organized$est~boxplot.organized$misse*boxplot.organized$rate, at=c(1,2,3,4,5, 7,8,9,10,11, 13,14,15,16,17, 19,20,21,22,23, 25,26,27,28,29, 31,32,33,34,35), col=c(rep(0,20), col.vec, col.vec), border=c(rep(FALSE,20), rep(TRUE,10)), axes=FALSE, ylim=c(-.12,.12), xlab="", ylab="", lty=1, pch=19, cex=.25, outcol=c(rep(0, 20), rep("gray",10)))

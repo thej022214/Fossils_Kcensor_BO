@@ -15,9 +15,9 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Verifying the analytical FBDT likelihood
 
-We verified that the analytical FBDT likelihood derived in the Appendix is numerically equivalent to the ODE-based implementation used by MiSSE(). The code below evaluates both likelihoods using the same simulated tree, fossil data, and parameter values, and demonstrates that they return identical log-likelihoods (up to numerical precision).
+We verified that the analytical FBDT likelihood derived in the Appendix is numerically equivalent to the ODE-based implementation used by `MiSSE()`. The code below evaluates both likelihoods using the same simulated tree, fossil data, and parameter values, and demonstrates that they return identical log-likelihoods (up to numerical precision).
 
-First, load the required packages (hisse and diversitree) and simulate a simple birth–death tree with fossil sampling:
+First, load the required packages (`hisse` and `diversitree`) and simulate a simple birth–death tree with fossil sampling:
 ```{r, eval=TRUE, tidy=TRUE, tidy.opts=list(width.cutoff=60)}
 suppressPackageStartupMessages(library(hisse))
 suppressPackageStartupMessages(library(diversitree))
@@ -58,6 +58,7 @@ rho=1
 lambda <- 0.3
 mu <-  0.2
 psi <- 0.05
+#Note the removal of k from this equation and the use p_one_censored().
 logLikLogSpace <-
   (((n + m - 2) * log(lambda)) + (m * log(psi))) -
   log(1 - hisse:::p_0(max(x_times), lambda, mu, psi = 0, rho, log = FALSE)) * 2 +
