@@ -51,7 +51,7 @@ for (mu_index in seq_along(true.mu.vector)) {
     }
 }
 
-#results <- full
+results <- full
 # 16 bad estimates -- did not set the upper bound properly. Ditching.
 #results <- results %>% filter(psi <= 1)
 results$error.eps <- as.numeric(results$eps0A)-as.numeric(results$true.eps)
