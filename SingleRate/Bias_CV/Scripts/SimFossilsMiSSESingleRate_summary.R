@@ -52,6 +52,7 @@ for (mu_index in seq_along(true.mu.vector)) {
 }
 
 results <- full
+#results <- results %>% filter(psi <0.1)
 results$error.eps <- as.numeric(results$eps0A)-as.numeric(results$true.eps)
 results$error.turnover <- as.numeric(results$turnover0A)-as.numeric(results$true.turnover)
 results$true.netdiv <- as.numeric(results$true.lambda - results$true.mu)

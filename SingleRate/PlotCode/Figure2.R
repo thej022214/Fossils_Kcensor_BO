@@ -54,10 +54,8 @@ p_one <- function(x,lambda, mu, psi, rho){
 
 #This is a k censored version of the Master equation from Stader 2010, pg. 398.
 p_one_censored <- function(x, lambda, mu, psi, rho){
-	c1_val <- c1(lambda=lambda, mu=mu, psi=psi)
-	c2_val <- c2(lambda=lambda, mu=mu, psi=psi, rho=rho)
-	B <- exp(-c1_val * x) * (1 - c2_val) + (1 + c2_val)
-	return(log(rho) + (psi - c1_val) * x - 2 * log(B / 2))
+	p1_stad <- p_one(x=x, lambda=lambda, mu=mu, psi=psi, rho=rho)
+	return(log(exp(p1_stad)*exp(x*psi)))
 }
 
 
