@@ -42,7 +42,7 @@ DoSim <- function(rep.index, scenario){
 	failed <- TRUE
 	while(failed == TRUE){
 		tmp <- NA
-		try(tmp <- AddNewFit(rep_index=rep.index, scenario=scenario))
+		try(tmp <- AddNewFit(rep_index=rep.index))
 		if(length(tmp)>1){
 			print("you have done it!")
 			failed <- FALSE
@@ -53,4 +53,4 @@ DoSim <- function(rep.index, scenario){
 }
 
 
-set1 <- mclapply(1:1200, DoSim, scenario="scenario1", mc.cores=50)
+set1 <- mclapply(1:1200, DoSim, scenario="scenario1", mc.cores=10)

@@ -30,8 +30,8 @@ GetTable <- function(prefix){
     tmp <- c()
     for(i in 1:length(files)){
         load(files[i])
-		if(dim(local_results)[1]>6){
-			local_results <- local_results[1:6,]
+		if(dim(local_results)[1]>7){
+			local_results <- local_results[1:7,]
 		}
         tmp <- rbind(tmp, local_results)
     }
@@ -138,7 +138,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.01)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -175,7 +175,7 @@ axis(2, at = seq(0, 2, by = .5), las=1, lwd=1, cex.axis=1, labels=TRUE, mgp=c(.7
 axis(1, at = c(3, 9, 15, 21, 27, 33), las=1, lwd=1, cex.axis=1, labels=c(expression(tau[A]), expression(tau[B]), expression(epsilon[A]), expression(epsilon[B]), expression(r[A]), expression(r[B])), mgp=c(.75,.5,0))
 title(ylab="Scenario 1", line=2.5, cex=2)
 #title(xlab="Parameter", line=2.5)
-legend("topleft", c(expression("Full"~italic(m)+italic(k)~","~FBD), "Strati. ranges, FBDR", expression("50%"~of~italic(k)~fossils~","~FBD), expression(only~italic(m)~fossils~","~FBD), expression(only~italic(m)~fossils~","~FBDT)), fill=col.vec, box.col=0)
+legend("topleft", c("Specimen-level, FBD", "Strati. ranges, FBDR", "Species-level, FBD", expression(italic(m)~only~fossils~","~FBD), expression(italic(m)~only~fossils~","~FBDT)), fill=col.vec, box.col=0)
 mtext("A)",side=3, line=0, adj=0, cex=1.5)
 
 par(new=TRUE)
@@ -205,7 +205,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.05)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -269,7 +269,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.1)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -381,7 +381,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.01)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -445,7 +445,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.05)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -509,7 +509,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.1)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -622,7 +622,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.01)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -688,7 +688,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.05)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -753,7 +753,7 @@ boxplot.organized <- rbind(boxplot.organized, data.frame(est=as.numeric(netdivB)
 boxplot.organized$misse <- rep("full_k", dim(boxplot.organized)[1])
 
 psi.set <- c(0.1)
-misse.set <- c("half_k", "zero_k", "strat_int", "zero_kcensor")
+misse.set <- c("species", "zero_k", "strat_int", "zero_kcensor")
 for(psi.index in psi.set){
     for(misse.index in misse.set){
         tmp <- results[results$true.psi == psi.index & results$misse == misse.index,]
@@ -802,9 +802,6 @@ segments(30.5, results$true.netdiv2[1], 35.5, results$true.netdiv2[1], col="red"
 abline(v=24, col="gray")
 
 dev.off()
-
-
-
 
 
 
